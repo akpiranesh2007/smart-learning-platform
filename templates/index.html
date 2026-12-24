@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{% if student %}Welcome back, {{ student.name }}{% else %}Build skills for your next job{% endif %}</h1>
+  <p>See your skill gaps, take matched courses and track your progress.</p>
+  <a class="btn light" href="{{ url_for('register') }}">Register now</a>
+</section>
+{% if student %}
+<section class="grid">
+  <article class="card stat"><p>Current skills</p><b>{{ current_skills|default([])|length }}</b></article>
+  <article class="card stat"><p>Missing skills</p><b>{{ missing_skills|default([])|length }}</b></article>
+  <article class="card stat"><p>Recommended courses</p><b>{{ courses|default([])|length }}</b></article>
+  <article class="card stat"><p>Progress</p><b>{{ progress|default(0) }}%</b></article>
+</section>
+{% endif %}
+<section class="grid">
+  <article class="card"><h2>🎯 Check your skills</h2><p>Compare what you know with what the role needs.</p><a href="{{ url_for('skills') }}">View skills</a></article>
+  <article class="card"><h2>📚 Learn what is missing</h2><p>Get courses matched to your skill gaps.</p><a href="{{ url_for('courses') }}">View courses</a></article>
+  <article class="card"><h2>📈 Track your progress</h2><p>See completed and pending courses.</p><a href="{{ url_for('progress') }}">View progress</a></article>
+</section>
+{% endblock %}

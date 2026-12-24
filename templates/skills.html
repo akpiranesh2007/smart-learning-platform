@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<h1>Your skills</h1>
+{% if student %}<p>Target role: <strong>{{ student.target_role }}</strong></p>{% endif %}
+<div class="grid">
+  <section class="card">
+    <h2>Available skills</h2>
+    <ul class="tags">
+      {% for skill in current_skills|default([]) %}<li>{{ skill }}</li>{% else %}<li class="empty">Register to add your skills.</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Missing skills</h2>
+    <ul class="tags missing">
+      {% for skill in missing_skills|default([]) %}<li>{{ skill }}</li>{% else %}<li class="empty">No missing skills to show.</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+<p><a class="btn" href="{{ url_for('courses') }}">See recommended courses</a></p>
+{% endblock %}

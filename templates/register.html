@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1>Student registration</h1>
+<form class="card form" action="{{ url_for('register') }}" method="post">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required maxlength="80">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required>
+  <label for="target_role">Target job role</label>
+  <select id="target_role" name="target_role" required>
+    <option value="">Select a role</option>
+    {% for role in roles|default([]) %}
+      <option value="{{ role }}">{{ role }}</option>
+    {% endfor %}
+  </select>
+  <label for="skills">Current skills (separate with commas)</label>
+  <textarea id="skills" name="skills" rows="3" required placeholder="Python, HTML, SQL"></textarea>
+  <button class="btn" type="submit">Register</button>
+</form>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Report{% endblock %}
+{% block content %}
+<h1>Student report</h1>
+
+<section class="card">
+  <h2>Learner profile</h2>
+  {% if student %}
+    <p><strong>{{ student.name }}</strong><br>
+    Email: {{ student.email }}<br>
+    Target role: {{ student.target_role }}</p>
+  {% else %}
+    <p><a href="{{ url_for('register') }}">Register</a> to create your profile.</p>
+  {% endif %}
+</section>
+
+<section class="card table-wrap">
+  <h2>Skills and progress</h2>
+  <table>
+    <tr><th scope="row">Current skills</th><td>{{ current_skills|default([])|join(', ') or 'None' }}</td></tr>
+    <tr><th scope="row">Missing skills</th><td>{{ missing_skills|default([])|join(', ') or 'None' }}</td></tr>
+    <tr><th scope="row">Progress</th><td><progress max="100" value="{{ progress|default(0) }}"></progress> {{ progress|default(0) }}%</td></tr>
+  </table>
+</section>
+
+<section class="card table-wrap">
+  <h2>Recommended courses</h2>
+  <table>
+    <tr><th>Course</th><th>Skill</th><th>Status</th></tr>
+    {% set done = completed_courses|default([])|map(attribute='title')|list %}
+    {% for c in courses|default([]) %}
+      <tr><td>{{ c.title }}</td><td>{{ c.skill }}</td><td>{{ 'Completed' if c.title in done else 'Pending' }}</td></tr>
+    {% else %}
+      <tr><td colspan="3">No recommendations yet.</td></tr>
+    {% endfor %}
+  </table>
+</section>
+
+{% if scores %}
+<section class="card table-wrap">
+  <h2>Assessment scores</h2>
+  <table>
+    <tr><th>Skill</th><th>Score</th></tr>
+    {% for s in scores %}
+      <tr><td>{{ s.skill }}</td><td>{{ s.score }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+<button id="print-btn" class="btn" type="button">Print report</button>
+{% endblock %}

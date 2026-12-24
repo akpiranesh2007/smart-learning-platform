@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>Recommended courses</h1>
+<input id="search" type="search" placeholder="Search by course or skill" aria-label="Search courses">
+<div class="grid">
+  {% for course in courses|default([]) %}
+    <article class="card course">
+      <h2>{{ course.title }}</h2>
+      <p>Skill: {{ course.skill }}</p>
+      <a class="btn" href="{{ course.link }}" target="_blank" rel="noopener">Open course</a>
+    </article>
+  {% else %}
+    <p>No recommendations yet. Register to get courses.</p>
+  {% endfor %}
+</div>
+{% endblock %}
